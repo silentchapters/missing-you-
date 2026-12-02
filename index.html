@@ -358,28 +358,43 @@
 
 
 
-            <!-- Question and choices appear after clicking the moon -->
-            <div id="moonHiddenContent" hidden>
+           <!-- Question and choices appear after clicking the moon -->
+<div id="moonHiddenContent" hidden>
 
-                <h2>One little question, Mamma...</h2>
+    <h2>One little question, Mamma...</h2>
 
-               <p class="moon-question">
-    Will you FOREVER walk together in this life with me?
-</p>
-                <div class="moon-choice-buttons">
+    <p
+        class="moon-invitation"
+        id="moonInvitation"
+        role="button"
+        tabindex="0"
+        aria-controls="moonQuestionReveal"
+        aria-expanded="false"
+    >
+        Something I've been waiting to ask...
+    </p>
 
-                    <button type="button" id="yesButton">
-                        Yes
-                    </button>
+    <div id="moonQuestionReveal" hidden>
 
-                    <button type="button" id="noButton">
-                        No
-                    </button>
+        <p class="moon-question">
+            Will you FOREVER walk together in this life with me?
+        </p>
 
-                </div>
+        <div class="moon-choice-buttons">
 
-            </div>
+            <button type="button" id="yesButton">
+                Yes
+            </button>
 
+            <button type="button" id="noButton">
+                No
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
            <!-- YES response -->
 <div id="yesResponse" class="moon-response" hidden>
