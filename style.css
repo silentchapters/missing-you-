@@ -878,3 +878,150 @@ section h2 {
     line-height: 1.9;
     letter-spacing: 0.4px;
 }
+
+/* =====================================
+   AN ANCHOR TO INFINITY
+===================================== */
+
+.anchor-infinity-entry {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 45px auto 20px;
+}
+
+.anchor-infinity-button,
+.anchor-promise-button {
+    font-family: inherit;
+    color: var(--soft-lavender);
+    background: rgba(190, 160, 255, 0.08);
+    border: 1px solid rgba(190, 160, 255, 0.5);
+    border-radius: 30px;
+    padding: 15px 28px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.anchor-infinity-button:hover,
+.anchor-promise-button:hover {
+    background: rgba(190, 160, 255, 0.18);
+    box-shadow: 0 0 25px rgba(190, 160, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.anchor-infinity-reveal {
+    max-width: 760px;
+    margin: 45px auto;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(190, 160, 255, 0.045);
+    border: 1px solid rgba(190, 160, 255, 0.16);
+    animation: anchorReveal 1.2s ease both;
+}
+
+.anchor-infinity-reveal h2 {
+    color: var(--soft-lavender);
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.anchor-subtitle {
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--lavender);
+}
+
+.anchor-reference {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.anchor-promise {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: var(--pink);
+    font-weight: 600;
+    margin: 25px 0;
+}
+
+.anchor-promise-button {
+    margin-top: 12px;
+}
+
+.corinthians-chapter {
+    margin: 40px auto 10px;
+    padding: 30px 25px;
+    text-align: left;
+    border-top: 1px solid rgba(190, 160, 255, 0.25);
+    animation: anchorReveal 1.2s ease both;
+}
+
+.corinthians-chapter h3 {
+    text-align: center;
+    color: var(--soft-lavender);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.scripture-version {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.corinthians-chapter p:not(.scripture-version) {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.corinthians-chapter sup {
+    color: var(--pink);
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.scripture-ending {
+    text-align: center;
+    color: var(--soft-lavender) !important;
+    font-weight: 600;
+    margin-top: 35px;
+}
+
+@keyframes anchorReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .anchor-infinity-button,
+    .anchor-promise-button {
+        font-size: 13px;
+        padding: 13px 20px;
+    }
+
+    .anchor-infinity-reveal {
+        padding: 25px 16px;
+    }
+
+    .anchor-infinity-reveal h2 {
+        font-size: 22px;
+    }
+
+    .corinthians-chapter {
+        padding: 25px 12px;
+    }
+}
