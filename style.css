@@ -733,3 +733,139 @@ section h2 {
 }
 
 /* ===== END MUSIC PLAYER STYLE ===== */
+
+/* =====================================
+   MOON DISCOVERY — GENTLE INTERACTION
+===================================== */
+
+.moon-container {
+    position: relative;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Make the moon clearly clickable */
+
+.full-moon {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    animation:
+        moonGlow 4s ease-in-out infinite alternate,
+        moonPulse 3.5s ease-in-out infinite;
+
+    transition: transform 0.5s ease;
+}
+
+.full-moon:hover {
+    transform: scale(1.06);
+}
+
+.full-moon:focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 12px;
+}
+
+/* Gentle pulsing */
+
+@keyframes moonPulse {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.035;
+    }
+}
+
+/* Floating discovery hint */
+
+.moon-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--soft-lavender);
+    animation: moonHintFloat 3s ease-in-out infinite;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.moon-hint p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.moon-hint-sparkle {
+    color: var(--pink);
+    font-size: 23px;
+    animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+.moon-hint-arrow {
+    color: var(--lavender);
+    font-size: 20px;
+    animation: arrowFloat 1.5s ease-in-out infinite;
+}
+
+/* Floating motion */
+
+@keyframes moonHintFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Sparkle effect */
+
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+@keyframes arrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(5px);
+        opacity: 1;
+    }
+}
+
+/* Hide the hint after the moon is clicked */
+
+.moon-hint.moon-hint-hidden {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
+/* Accessibility: respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .full-moon,
+    .moon-hint,
+    .moon-hint-sparkle,
+    .moon-hint-arrow {
+        animation: none;
+    }
+}
