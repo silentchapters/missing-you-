@@ -194,17 +194,29 @@ reflectionButtons.forEach(button => {
     });
 
 });
+
 /* ===== FULL MOON CLICK INTERACTION ===== */
 
 const fullMoonButton = document.getElementById("fullMoonButton");
 const moonHiddenContent = document.getElementById("moonHiddenContent");
+const moonHint = document.getElementById("moonHint");
 
 if (fullMoonButton && moonHiddenContent) {
 
     fullMoonButton.addEventListener("click", () => {
 
+        // Reveal the question.
         moonHiddenContent.hidden = false;
 
+        // Hide the discovery hint.
+        if (moonHint) {
+            moonHint.classList.add("moon-hint-hidden");
+        }
+
+        // Mark the moon as activated.
+        fullMoonButton.setAttribute("aria-expanded", "true");
+
+        // Bring the question into view.
         moonHiddenContent.scrollIntoView({
             behavior: "smooth",
             block: "center"
@@ -213,6 +225,7 @@ if (fullMoonButton && moonHiddenContent) {
     });
 
 }
+
 /* ===== YES / NO RESPONSE INTERACTION ===== */
 
 const yesButton = document.getElementById("yesButton");
