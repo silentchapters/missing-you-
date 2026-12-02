@@ -1040,3 +1040,37 @@ section h2 {
     margin-left: auto;
     margin-right: auto;
 }
+/* MOON QUESTION — CLICKABLE INVITATION */
+
+.moon-invitation {
+    display: inline-block;
+    margin: 22px auto;
+    padding: 12px 20px;
+    color: var(--soft-lavender);
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(190, 160, 255, 0.45);
+    transition: all 0.35s ease;
+}
+
+.moon-invitation:hover {
+    color: var(--pink);
+    border-bottom-color: var(--pink);
+    text-shadow: 0 0 12px rgba(190, 160, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.moon-invitation:focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+#moonQuestionReveal {
+    animation: anchorReveal 1s ease both;
+}
+
+#moonQuestionReveal[hidden] {
+    display: none;
+}
