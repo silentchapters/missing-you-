@@ -287,3 +287,45 @@ if (backgroundMusic && musicButton) {
 }
 
 /* ===== END MUSIC CONTROL ===== */
+
+/* =====================================
+   AN ANCHOR TO INFINITY — REVEAL
+===================================== */
+
+const anchorInfinityButton = document.getElementById("anchorInfinityButton");
+const anchorInfinityReveal = document.getElementById("anchorInfinityReveal");
+
+const anchorPromiseButton = document.getElementById("anchorPromiseButton");
+const corinthiansChapter = document.getElementById("corinthiansChapter");
+
+// FIRST REVEAL
+if (anchorInfinityButton && anchorInfinityReveal) {
+    anchorInfinityButton.addEventListener("click", () => {
+
+        anchorInfinityReveal.hidden = false;
+
+        anchorInfinityButton.setAttribute("aria-expanded", "true");
+
+        anchorInfinityReveal.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+}
+
+// SECOND REVEAL
+if (anchorPromiseButton && corinthiansChapter) {
+    anchorPromiseButton.addEventListener("click", () => {
+
+        corinthiansChapter.hidden = false;
+
+        anchorPromiseButton.setAttribute("aria-expanded", "true");
+
+        corinthiansChapter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+}
