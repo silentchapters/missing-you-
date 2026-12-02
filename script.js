@@ -329,3 +329,30 @@ if (anchorPromiseButton && corinthiansChapter) {
 
     });
 }
+/* MOON QUESTION — SECOND REVEAL */
+
+const moonInvitation = document.getElementById("moonInvitation");
+const moonQuestionReveal = document.getElementById("moonQuestionReveal");
+
+if (moonInvitation && moonQuestionReveal) {
+
+    function revealMoonQuestion() {
+        moonQuestionReveal.hidden = false;
+
+        moonInvitation.setAttribute("aria-expanded", "true");
+
+        moonQuestionReveal.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    moonInvitation.addEventListener("click", revealMoonQuestion);
+
+    moonInvitation.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            revealMoonQuestion();
+        }
+    });
+}
