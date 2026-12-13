@@ -151,7 +151,8 @@ if (fullMoonButton && moonHiddenContent) {
 }
 
 
-/* ===== 6. YES / NO RESPONSE INTERACTION ===== */
+
+/* ===== 6. YES / NO RESPONSE + ROSE PETAL CELEBRATION ===== */
 
 const yesButton = document.getElementById("yesButton");
 const noButton = document.getElementById("noButton");
@@ -159,6 +160,128 @@ const noButton = document.getElementById("noButton");
 const yesResponse = document.getElementById("yesResponse");
 const noResponse = document.getElementById("noResponse");
 const moonBibleVerse = document.getElementById("moonBibleVerse");
+
+
+/* ===== ROSE PETAL BURST ===== */
+
+function createPetalCelebration() {
+
+    // Respect the visitor's reduced-motion preference.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    if (!yesButton) return;
+
+    const buttonRect = yesButton.getBoundingClientRect();
+
+    const originX = buttonRect.left + buttonRect.width / 2;
+    const originY = buttonRect.top + buttonRect.height / 2;
+
+    const colors = [
+        "#b51235",
+        "#e63961",
+        "#ff6685",
+        "#f4a6b8",
+        "#ffffff",
+        "#d81b60",
+        "#ffccd5"
+    ];
+
+    // Create a temporary layer for the petals.
+    const petalLayer = document.createElement("div");
+
+    petalLayer.style.position = "fixed";
+    petalLayer.style.inset = "0";
+    petalLayer.style.width = "100%";
+    petalLayer.style.height = "100%";
+    petalLayer.style.overflow = "hidden";
+    petalLayer.style.pointerEvents = "none";
+    petalLayer.style.zIndex = "99999";
+
+    document.body.appendChild(petalLayer);
+
+    // A generous shower of petals!
+    const petalCount = 120;
+
+    for (let i = 0; i < petalCount; i++) {
+
+        const petal = document.createElement("div");
+
+        const size = 9 + Math.random() * 12;
+        const horizontalSpread =
+            (Math.random() - 0.5) * window.innerWidth * 1.5;
+
+        const verticalSpread =
+            -(Math.random() * 350 + 100);
+
+        const fallDistance =
+            window.innerHeight + 350 + Math.random() * 300;
+
+        const rotation = Math.random() * 1080 - 540;
+
+        const duration = 2200 + Math.random() * 2200;
+
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        petal.style.position = "absolute";
+        petal.style.left = originX + "px";
+        petal.style.top = originY + "px";
+
+        petal.style.width = size + "px";
+        petal.style.height = size * 1.45 + "px";
+
+        petal.style.background =
+            `linear-gradient(135deg, #ffffff55, ${color}, ${color})`;
+
+        petal.style.borderRadius = "85% 0 85% 0";
+        petal.style.boxShadow = "0 1px 5px rgba(0,0,0,0.12)";
+        petal.style.opacity = "0";
+
+        petalLayer.appendChild(petal);
+
+        petal.animate([
+
+            {
+                transform: "translate(-50%, -50%) scale(0.2) rotate(0deg)",
+                opacity: 0
+            },
+
+            {
+                transform:
+                    `translate(calc(-50% + ${horizontalSpread * 0.45}px),
+                    calc(-50% + ${verticalSpread}px))
+                    scale(1.1) rotate(${rotation * 0.5}deg)`,
+                opacity: 1,
+                offset: 0.25
+            },
+
+            {
+                transform:
+                    `translate(calc(-50% + ${horizontalSpread}px),
+                    calc(-50% + ${fallDistance}px))
+                    scale(0.8) rotate(${rotation}deg)`,
+                opacity: 0
+            }
+
+        ], {
+            duration: duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        });
+
+    }
+
+    // Remove the temporary layer after the celebration.
+    setTimeout(() => {
+        petalLayer.remove();
+    }, 5000);
+}
+
+
+/* ===== YES / NO RESPONSES ===== */
 
 function revealMoonChoice(choice) {
 
@@ -172,7 +295,12 @@ function revealMoonChoice(choice) {
 
 if (yesButton) {
     yesButton.addEventListener("click", () => {
+
         revealMoonChoice("yes");
+
+        // Let the celebration begin!
+        createPetalCelebration();
+
     });
 }
 
