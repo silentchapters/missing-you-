@@ -23,16 +23,14 @@ if (beginButton && messageSection) {
 /* ===== 2. GENTLE SECTION REVEALS ===== */
 
 const revealSections = document.querySelectorAll(
-    ".message-section, .understanding-section, .possibility-section, .reflection-section, .final-section"
+    ".message-section, .understanding-section, .reflection-section"
 );
 
 revealSections.forEach(section => {
-
     section.style.opacity = "0";
     section.style.transform = "translateY(35px)";
     section.style.transition =
         "opacity 1.2s ease, transform 1.2s ease";
-
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -45,7 +43,6 @@ const revealObserver = new IntersectionObserver((entries) => {
             entry.target.style.transform = "translateY(0)";
 
             revealObserver.unobserve(entry.target);
-
         }
 
     });
@@ -105,97 +102,28 @@ function createShootingStar() {
         }
 
     ], {
-
         duration: 1500,
         easing: "ease-out"
-
     });
 
     setTimeout(() => {
         star.remove();
     }, 1600);
-
 }
 
-setInterval(createShootingStar, 5000);
-
-
-/* ===== 4. FINAL SECTION GLOW ===== */
-
-const finalSection = document.querySelector(".final-section");
-
-if (finalSection) {
-
-    const finalObserver = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                finalSection.classList.add("final-glow-active");
-
-                finalObserver.unobserve(finalSection);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.4
-    });
-
-    finalObserver.observe(finalSection);
-
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(createShootingStar, 5000);
 }
 
 
-/* ===== 5. RESPECT REDUCED MOTION ===== */
+/* ===== 4. RESPECT REDUCED MOTION ===== */
 
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
     document.documentElement.style.scrollBehavior = "auto";
-
 }
 
 
-/* =====================================
-   6. INTERACTIVE REFLECTION CARDS
-===================================== */
-
-const reflectionButtons = document.querySelectorAll(
-    ".reflection-toggle"
-);
-
-reflectionButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const content = button.nextElementSibling;
-
-        const isOpen =
-            button.getAttribute("aria-expanded") === "true";
-
-        // Close all cards first.
-        reflectionButtons.forEach(otherButton => {
-
-            otherButton.setAttribute("aria-expanded", "false");
-            otherButton.nextElementSibling.hidden = true;
-
-        });
-
-        // Open the selected card.
-        if (!isOpen) {
-
-            button.setAttribute("aria-expanded", "true");
-            content.hidden = false;
-
-        }
-
-    });
-
-});
-
-/* ===== FULL MOON CLICK INTERACTION ===== */
+/* ===== 5. FULL MOON CLICK INTERACTION ===== */
 
 const fullMoonButton = document.getElementById("fullMoonButton");
 const moonHiddenContent = document.getElementById("moonHiddenContent");
@@ -205,18 +133,14 @@ if (fullMoonButton && moonHiddenContent) {
 
     fullMoonButton.addEventListener("click", () => {
 
-        // Reveal the question.
         moonHiddenContent.hidden = false;
 
-        // Hide the discovery hint.
         if (moonHint) {
             moonHint.classList.add("moon-hint-hidden");
         }
 
-        // Mark the moon as activated.
         fullMoonButton.setAttribute("aria-expanded", "true");
 
-        // Bring the question into view.
         moonHiddenContent.scrollIntoView({
             behavior: "smooth",
             block: "center"
@@ -226,7 +150,8 @@ if (fullMoonButton && moonHiddenContent) {
 
 }
 
-/* ===== YES / NO RESPONSE INTERACTION ===== */
+
+/* ===== 6. YES / NO RESPONSE INTERACTION ===== */
 
 const yesButton = document.getElementById("yesButton");
 const noButton = document.getElementById("noButton");
@@ -234,7 +159,6 @@ const noButton = document.getElementById("noButton");
 const yesResponse = document.getElementById("yesResponse");
 const noResponse = document.getElementById("noResponse");
 const moonBibleVerse = document.getElementById("moonBibleVerse");
-
 
 function revealMoonChoice(choice) {
 
@@ -246,38 +170,40 @@ function revealMoonChoice(choice) {
     moonBibleVerse.hidden = false;
 }
 
-
 if (yesButton) {
     yesButton.addEventListener("click", () => {
         revealMoonChoice("yes");
     });
 }
 
-
 if (noButton) {
     noButton.addEventListener("click", () => {
         revealMoonChoice("no");
     });
 }
-/* ===== A THOUSAND YEARS MUSIC CONTROL ===== */
+
+
+/* ===== 7. A THOUSAND YEARS MUSIC CONTROL ===== */
 
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 
 if (backgroundMusic && musicButton) {
 
-    musicButton.addEventListener("click", () => {
+    musicButton.addEventListener("click", async () => {
 
         if (backgroundMusic.paused) {
 
-            backgroundMusic.play();
-
-            musicButton.textContent = "⏸ Pause Music";
+            try {
+                await backgroundMusic.play();
+                musicButton.textContent = "⏸ Pause Music";
+            } catch (error) {
+                musicButton.textContent = "▶ Play A Thousand Years";
+            }
 
         } else {
 
             backgroundMusic.pause();
-
             musicButton.textContent = "▶ Play A Thousand Years";
 
         }
@@ -286,20 +212,17 @@ if (backgroundMusic && musicButton) {
 
 }
 
-/* ===== END MUSIC CONTROL ===== */
 
-/* =====================================
-   AN ANCHOR TO INFINITY — REVEAL
-===================================== */
+/* ===== 8. AN ANCHOR TO INFINITY — SINGLE REVEAL ===== */
 
-const anchorInfinityButton = document.getElementById("anchorInfinityButton");
-const anchorInfinityReveal = document.getElementById("anchorInfinityReveal");
+const anchorInfinityButton =
+    document.getElementById("anchorInfinityButton");
 
-const anchorPromiseButton = document.getElementById("anchorPromiseButton");
-const corinthiansChapter = document.getElementById("corinthiansChapter");
+const anchorInfinityReveal =
+    document.getElementById("anchorInfinityReveal");
 
-// FIRST REVEAL
 if (anchorInfinityButton && anchorInfinityReveal) {
+
     anchorInfinityButton.addEventListener("click", () => {
 
         anchorInfinityReveal.hidden = false;
@@ -312,24 +235,11 @@ if (anchorInfinityButton && anchorInfinityReveal) {
         });
 
     });
+
 }
 
-// SECOND REVEAL
-if (anchorPromiseButton && corinthiansChapter) {
-    anchorPromiseButton.addEventListener("click", () => {
 
-        corinthiansChapter.hidden = false;
-
-        anchorPromiseButton.setAttribute("aria-expanded", "true");
-
-        corinthiansChapter.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    });
-}
-/* MOON QUESTION — SECOND REVEAL */
+/* ===== 9. MOON QUESTION — SECOND REVEAL ===== */
 
 const moonInvitation = document.getElementById("moonInvitation");
 const moonQuestionReveal = document.getElementById("moonQuestionReveal");
@@ -337,6 +247,7 @@ const moonQuestionReveal = document.getElementById("moonQuestionReveal");
 if (moonInvitation && moonQuestionReveal) {
 
     function revealMoonQuestion() {
+
         moonQuestionReveal.hidden = false;
 
         moonInvitation.setAttribute("aria-expanded", "true");
@@ -345,14 +256,18 @@ if (moonInvitation && moonQuestionReveal) {
             behavior: "smooth",
             block: "center"
         });
+
     }
 
     moonInvitation.addEventListener("click", revealMoonQuestion);
 
     moonInvitation.addEventListener("keydown", (event) => {
+
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             revealMoonQuestion();
         }
+
     });
+
 }
