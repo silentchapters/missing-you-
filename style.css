@@ -145,7 +145,6 @@ section {
     font-weight: normal;
     line-height: 1.15;
     letter-spacing: -2px;
-
     color: var(--white);
 
     text-shadow:
@@ -245,8 +244,7 @@ section h2 {
     line-height: 1.3;
 }
 
-.message-card,
-.possibility-card {
+.message-card {
     max-width: 720px;
     margin: 45px auto 0;
 
@@ -262,9 +260,7 @@ section h2 {
 }
 
 .message-card p,
-.possibility-card p,
-.understanding-section > p:not(.section-label),
-.final-section > p:not(.section-label) {
+.understanding-section > p:not(.section-label) {
     max-width: 650px;
     margin: 0 auto 25px;
 
@@ -293,64 +289,6 @@ section h2 {
 }
 
 /* =====================================
-   POSSIBILITY SECTION
-===================================== */
-
-.possibility-section {
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(144, 104, 180, 0.16),
-            transparent 70%
-        ),
-        #171228;
-}
-
-.possibility-card {
-    background: rgba(201, 177, 238, 0.055);
-}
-
-/* =====================================
-   FINAL SECTION
-===================================== */
-
-.final-section {
-    min-height: 90vh;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(137, 101, 185, 0.22),
-            transparent 65%
-        ),
-        #100d20;
-}
-
-.final-message {
-    max-width: 650px;
-    margin: 25px auto !important;
-
-    color: var(--soft-lavender) !important;
-    font-size: 21px !important;
-    font-style: italic;
-    line-height: 1.9 !important;
-}
-
-.signature {
-    margin-top: 35px;
-
-    color: var(--pink);
-    font-size: 22px;
-    font-style: italic;
-    letter-spacing: 1px;
-}
-
-/* =====================================
    ANIMATIONS
 ===================================== */
 
@@ -364,64 +302,6 @@ section h2 {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-/* =====================================
-   MOBILE RESPONSIVENESS
-===================================== */
-
-@media (max-width: 600px) {
-
-    section {
-        padding: 85px 22px;
-    }
-
-    .welcome-section {
-        min-height: 100svh;
-    }
-
-    .welcome-content h1 {
-        letter-spacing: -1px;
-    }
-
-    .intro {
-        font-size: 16px;
-    }
-
-    .message-card,
-    .possibility-card {
-        padding: 30px 22px;
-    }
-
-    .message-card p,
-    .possibility-card p,
-    .understanding-section > p:not(.section-label),
-    .final-section > p:not(.section-label) {
-        font-size: 16px;
-        line-height: 1.9;
-    }
-
-    .eyebrow,
-    .section-label {
-        letter-spacing: 3px;
-    }
-
-}
-
-/* FINAL MESSAGE — SOFT LAVENDER GLOW */
-
-.final-section {
-    transition: background 2s ease;
-}
-
-.final-section.final-glow-active {
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(176, 137, 226, 0.30),
-            transparent 70%
-        ),
-        #100d20;
 }
 
 /* =====================================
@@ -457,12 +337,16 @@ section h2 {
 }
 
 .reflection-card {
+    min-height: 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     border: 1px solid rgba(209, 187, 242, 0.20);
     border-radius: 16px;
 
     background: rgba(255, 255, 255, 0.035);
-
-    overflow: hidden;
 
     transition:
         border-color 0.4s ease,
@@ -476,87 +360,116 @@ section h2 {
     transform: translateY(-4px);
 }
 
-.reflection-toggle {
+.reflection-item {
     width: 100%;
-    min-height: 85px;
     padding: 20px;
 
     display: flex;
     align-items: center;
     gap: 14px;
 
-    border: none;
-    background: transparent;
-
     color: var(--white);
     font-size: 18px;
     text-align: left;
-
-    cursor: pointer;
 }
 
 .reflection-icon {
     color: var(--pink);
     font-size: 25px;
+    flex-shrink: 0;
 }
 
-.toggle-symbol {
-    margin-left: auto;
+/* =====================================
+   AN ANCHOR TO INFINITY
+===================================== */
 
-    color: var(--lavender);
-    font-size: 24px;
-
-    transition: transform 0.35s ease;
+.anchor-infinity-entry {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 45px auto 20px;
+    grid-column: 1 / -1;
 }
 
-.reflection-toggle[aria-expanded="true"] .toggle-symbol {
-    transform: rotate(45deg);
-}
+.anchor-infinity-button {
+    display: block;
+    margin: 0 auto;
 
-.reflection-content {
-    padding: 0 22px 22px;
-    animation: fadeUp 0.5s ease both;
-}
-
-.reflection-content p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.9;
-    text-align: left;
-}
-
-.reflection-closing {
-    max-width: 600px;
-    margin: 45px auto 0;
-
+    font-family: inherit;
     color: var(--soft-lavender);
-    font-size: 17px;
-    font-style: italic;
-    line-height: 1.9;
+    background: rgba(190, 160, 255, 0.08);
+    border: 1px solid rgba(190, 160, 255, 0.5);
+    border-radius: 30px;
+    padding: 15px 28px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    transition: all 0.4s ease;
 }
 
-/* MOBILE */
+.anchor-infinity-button:hover {
+    background: rgba(190, 160, 255, 0.18);
+    box-shadow: 0 0 25px rgba(190, 160, 255, 0.3);
+    transform: translateY(-3px);
+}
 
-@media (max-width: 600px) {
+.anchor-infinity-button:focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 5px;
+}
 
-    .reflection-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+.anchor-infinity-reveal {
+    max-width: 760px;
+    width: 100%;
+    margin: 25px auto 10px;
+    padding: 35px 25px;
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+    border-radius: 20px;
+
+    background: rgba(190, 160, 255, 0.045);
+    border: 1px solid rgba(190, 160, 255, 0.16);
+
+    animation: anchorReveal 1.2s ease both;
+}
+
+.anchor-infinity-reveal[hidden] {
+    display: none !important;
+}
+
+.anchor-subtitle {
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--lavender);
+    margin-bottom: 22px;
+}
+
+.anchor-infinity-reveal h2 {
+    color: var(--soft-lavender);
+    font-size: clamp(25px, 4vw, 34px);
+    margin-bottom: 18px;
+}
+
+.anchor-reference {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 15px 0 5px;
+}
+
+@keyframes anchorReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
     }
 
-    .reflection-toggle {
-        min-height: 75px;
-        font-size: 17px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-
-    .reflection-intro {
-        font-size: 15px;
-    }
-
-    .reflection-content p {
-        font-size: 14px;
-    }
-
 }
 
 /* =====================================
@@ -572,26 +485,55 @@ section h2 {
 
 .moon-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 28px;
     margin: 30px auto 50px;
 }
 
 .full-moon {
     width: 190px;
     height: 190px;
+    flex-shrink: 0;
+
+    display: block;
+    position: relative;
+
+    border: none;
     border-radius: 50%;
+    padding: 0;
+
+    cursor: pointer;
+
     background:
-        radial-gradient(circle at 35% 30%,
+        radial-gradient(
+            circle at 35% 30%,
             #ffffff 0%,
             #f4efff 35%,
             #d8c9ff 70%,
-            #a994d8 100%);
+            #a994d8 100%
+        );
+
     box-shadow:
         0 0 25px rgba(230, 215, 255, 0.8),
         0 0 60px rgba(190, 160, 255, 0.55),
         0 0 110px rgba(160, 130, 255, 0.3);
-    animation: moonGlow 4s ease-in-out infinite alternate;
+
+    animation:
+        moonGlow 4s ease-in-out infinite alternate,
+        moonPulse 3.5s ease-in-out infinite;
+
+    transition: transform 0.5s ease;
+}
+
+.full-moon:hover {
+    transform: scale(1.06);
+}
+
+.full-moon:focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 12px;
 }
 
 @keyframes moonGlow {
@@ -609,6 +551,89 @@ section h2 {
     }
 }
 
+@keyframes moonPulse {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.035;
+    }
+}
+
+.moon-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--soft-lavender);
+
+    animation: moonHintFloat 3s ease-in-out infinite;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.moon-hint p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.moon-hint-sparkle {
+    color: var(--pink);
+    font-size: 23px;
+    animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+.moon-hint-arrow {
+    color: var(--lavender);
+    font-size: 20px;
+    animation: arrowFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes moonHintFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+@keyframes arrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(5px);
+        opacity: 1;
+    }
+}
+
+.moon-hint.moon-hint-hidden {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
 .moon-question-section h2 {
     color: #e9ddff;
     margin-bottom: 20px;
@@ -621,6 +646,44 @@ section h2 {
     margin: 20px auto 35px;
 }
 
+.moon-invitation {
+    display: inline-block;
+    margin: 22px auto;
+    padding: 12px 20px;
+
+    color: var(--soft-lavender);
+    font-size: 16px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid rgba(190, 160, 255, 0.45);
+
+    transition: all 0.35s ease;
+}
+
+.moon-invitation:hover {
+    color: var(--pink);
+    border-bottom-color: var(--pink);
+    text-shadow: 0 0 12px rgba(190, 160, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.moon-invitation:focus-visible {
+    outline: 2px solid var(--soft-lavender);
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+#moonQuestionReveal {
+    animation: anchorReveal 1s ease both;
+}
+
+#moonQuestionReveal[hidden],
+#moonHiddenContent[hidden] {
+    display: none !important;
+}
+
 .moon-choice-buttons {
     display: flex;
     justify-content: center;
@@ -631,12 +694,17 @@ section h2 {
 .moon-choice-buttons button {
     min-width: 120px;
     padding: 13px 30px;
+
     border: 1px solid rgba(225, 210, 255, 0.5);
     border-radius: 30px;
+
     background: rgba(190, 160, 255, 0.12);
+
     color: #ffffff;
     font-size: 1rem;
+
     cursor: pointer;
+
     transition: all 0.3s ease;
 }
 
@@ -652,15 +720,35 @@ section h2 {
     animation: moonReveal 1.2s ease;
 }
 
+.moon-response[hidden],
+.moon-bible-verse[hidden] {
+    display: none !important;
+}
+
 .moon-response h3 {
     font-size: 2rem;
     color: #f1dfff;
+    line-height: 1.4;
+}
+
+.forever-message {
+    margin: 24px auto;
+    max-width: 600px;
+
+    text-align: center;
+    color: var(--soft-lavender);
+
+    font-size: 18px;
+    line-height: 1.9;
+    letter-spacing: 0.4px;
 }
 
 .moon-bible-verse {
-    margin-top: 60px;
+    margin: 60px auto 0;
     padding-top: 25px;
+
     border-top: 1px solid rgba(225, 210, 255, 0.2);
+
     color: #e9ddff;
     animation: moonReveal 1.5s ease;
 }
@@ -687,26 +775,9 @@ section h2 {
     }
 }
 
-/* MOBILE ADJUSTMENT */
-
-@media (max-width: 600px) {
-    .full-moon {
-        width: 150px;
-        height: 150px;
-    }
-
-    .moon-question {
-        font-size: 1.05rem;
-    }
-}
-/* ===== MOON RESPONSE VISIBILITY FIX ===== */
-
-.moon-response[hidden],
-.moon-bible-verse[hidden],
-#moonHiddenContent[hidden] {
-    display: none !important;
-}
-/* ===== A THOUSAND YEARS MUSIC PLAYER ===== */
+/* =====================================
+   A THOUSAND YEARS MUSIC PLAYER
+===================================== */
 
 .music-player {
     text-align: center;
@@ -717,13 +788,19 @@ section h2 {
 #musicButton {
     background: linear-gradient(135deg, #b99be8, #8064bd);
     color: white;
+
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 30px;
+
     padding: 13px 25px;
+
     font-size: 15px;
     letter-spacing: 0.5px;
+
     cursor: pointer;
+
     box-shadow: 0 0 18px rgba(185, 155, 232, 0.35);
+
     transition: all 0.3s ease;
 }
 
@@ -732,283 +809,61 @@ section h2 {
     box-shadow: 0 0 25px rgba(185, 155, 232, 0.6);
 }
 
-/* ===== END MUSIC PLAYER STYLE ===== */
-
 /* =====================================
-   MOON DISCOVERY — GENTLE INTERACTION
+   MOBILE RESPONSIVENESS
 ===================================== */
-
-.moon-container {
-    position: relative;
-    flex-direction: column;
-    gap: 28px;
-}
-
-/* Make the moon clearly clickable */
-
-.full-moon {
-    position: relative;
-    display: block;
-    flex-shrink: 0;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-
-    animation:
-        moonGlow 4s ease-in-out infinite alternate,
-        moonPulse 3.5s ease-in-out infinite;
-
-    transition: transform 0.5s ease;
-}
-
-.full-moon:hover {
-    transform: scale(1.06);
-}
-
-.full-moon:focus-visible {
-    outline: 2px solid var(--soft-lavender);
-    outline-offset: 12px;
-}
-
-/* Gentle pulsing */
-
-@keyframes moonPulse {
-    0%, 100% {
-        scale: 1;
-    }
-
-    50% {
-        scale: 1.035;
-    }
-}
-
-/* Floating discovery hint */
-
-.moon-hint {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-
-    color: var(--soft-lavender);
-    animation: moonHintFloat 3s ease-in-out infinite;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.moon-hint p {
-    font-size: 14px;
-    letter-spacing: 1px;
-    color: var(--muted);
-}
-
-.moon-hint-sparkle {
-    color: var(--pink);
-    font-size: 23px;
-    animation: sparkleTwinkle 2s ease-in-out infinite;
-}
-
-.moon-hint-arrow {
-    color: var(--lavender);
-    font-size: 20px;
-    animation: arrowFloat 1.5s ease-in-out infinite;
-}
-
-/* Floating motion */
-
-@keyframes moonHintFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-7px);
-    }
-}
-
-/* Sparkle effect */
-
-@keyframes sparkleTwinkle {
-    0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.85) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.2) rotate(25deg);
-    }
-}
-
-@keyframes arrowFloat {
-    0%, 100% {
-        transform: translateY(0);
-        opacity: 0.5;
-    }
-
-    50% {
-        transform: translateY(5px);
-        opacity: 1;
-    }
-}
-
-/* Hide the hint after the moon is clicked */
-
-.moon-hint.moon-hint-hidden {
-    opacity: 0;
-    transform: translateY(-12px);
-    pointer-events: none;
-}
-
-/* Accessibility: respect reduced motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    .full-moon,
-    .moon-hint,
-    .moon-hint-sparkle,
-    .moon-hint-arrow {
-        animation: none;
-    }
-}
-.forever-message {
-    margin: 24px auto;
-    max-width: 600px;
-    text-align: center;
-    color: var(--soft-lavender);
-    font-size: 16px;
-    line-height: 1.9;
-    letter-spacing: 0.4px;
-}
-
-/* =====================================
-   AN ANCHOR TO INFINITY
-===================================== */
-
-.anchor-infinity-entry {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin: 45px auto 20px;
-}
-
-.anchor-infinity-button,
-.anchor-promise-button {
-    font-family: inherit;
-    color: var(--soft-lavender);
-    background: rgba(190, 160, 255, 0.08);
-    border: 1px solid rgba(190, 160, 255, 0.5);
-    border-radius: 30px;
-    padding: 15px 28px;
-    font-size: 15px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.4s ease;
-}
-
-.anchor-infinity-button:hover,
-.anchor-promise-button:hover {
-    background: rgba(190, 160, 255, 0.18);
-    box-shadow: 0 0 25px rgba(190, 160, 255, 0.3);
-    transform: translateY(-3px);
-}
-
-.anchor-infinity-reveal {
-    max-width: 760px;
-    margin: 45px auto;
-    padding: 35px 25px;
-    text-align: center;
-    border-radius: 20px;
-    background: rgba(190, 160, 255, 0.045);
-    border: 1px solid rgba(190, 160, 255, 0.16);
-    animation: anchorReveal 1.2s ease both;
-}
-
-.anchor-infinity-reveal h2 {
-    color: var(--soft-lavender);
-    font-size: 27px;
-    margin-bottom: 18px;
-}
-
-.anchor-subtitle {
-    font-size: 18px;
-    letter-spacing: 4px;
-    color: var(--lavender);
-}
-
-.anchor-reference {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 15px 0 25px;
-}
-
-.anchor-promise {
-    font-size: 18px;
-    letter-spacing: 1.5px;
-    color: var(--pink);
-    font-weight: 600;
-    margin: 25px 0;
-}
-
-.anchor-promise-button {
-    margin-top: 12px;
-}
-
-.corinthians-chapter {
-    margin: 40px auto 10px;
-    padding: 30px 25px;
-    text-align: left;
-    border-top: 1px solid rgba(190, 160, 255, 0.25);
-    animation: anchorReveal 1.2s ease both;
-}
-
-.corinthians-chapter h3 {
-    text-align: center;
-    color: var(--soft-lavender);
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.scripture-version {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 30px;
-}
-
-.corinthians-chapter p:not(.scripture-version) {
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.9;
-    margin-bottom: 20px;
-}
-
-.corinthians-chapter sup {
-    color: var(--pink);
-    font-size: 12px;
-    margin-right: 5px;
-}
-
-.scripture-ending {
-    text-align: center;
-    color: var(--soft-lavender) !important;
-    font-weight: 600;
-    margin-top: 35px;
-}
-
-@keyframes anchorReveal {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 @media (max-width: 600px) {
-    .anchor-infinity-button,
-    .anchor-promise-button {
+
+    section {
+        padding: 85px 22px;
+    }
+
+    .welcome-section {
+        min-height: 100svh;
+    }
+
+    .welcome-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .message-card {
+        padding: 30px 22px;
+    }
+
+    .message-card p,
+    .understanding-section > p:not(.section-label) {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .eyebrow,
+    .section-label {
+        letter-spacing: 3px;
+    }
+
+    .reflection-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .reflection-card {
+        min-height: 75px;
+    }
+
+    .reflection-item {
+        font-size: 17px;
+    }
+
+    .reflection-intro {
+        font-size: 15px;
+    }
+
+    .anchor-infinity-button {
         font-size: 13px;
         padding: 13px 20px;
     }
@@ -1017,60 +872,47 @@ section h2 {
         padding: 25px 16px;
     }
 
+    .anchor-subtitle {
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+
     .anchor-infinity-reveal h2 {
-        font-size: 22px;
+        font-size: 25px;
     }
 
-    .corinthians-chapter {
-        padding: 25px 12px;
+    .full-moon {
+        width: 150px;
+        height: 150px;
     }
-}
-.anchor-infinity-entry {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center;
-    width: 100%;
-    margin: 45px auto 20px;
-    grid-column: 1 / -1;
-    justify-self: center;
+
+    .moon-question {
+        font-size: 1.05rem;
+    }
+
+    .moon-response h3 {
+        font-size: 1.65rem;
+    }
+
+    .forever-message {
+        font-size: 16px;
+    }
+
 }
 
-.anchor-infinity-button {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-/* MOON QUESTION — CLICKABLE INVITATION */
+/* =====================================
+   ACCESSIBILITY — REDUCED MOTION
+===================================== */
 
-.moon-invitation {
-    display: inline-block;
-    margin: 22px auto;
-    padding: 12px 20px;
-    color: var(--soft-lavender);
-    font-size: 16px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    border-bottom: 1px solid rgba(190, 160, 255, 0.45);
-    transition: all 0.35s ease;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.moon-invitation:hover {
-    color: var(--pink);
-    border-bottom-color: var(--pink);
-    text-shadow: 0 0 12px rgba(190, 160, 255, 0.5);
-    transform: translateY(-2px);
-}
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 
-.moon-invitation:focus-visible {
-    outline: 2px solid var(--soft-lavender);
-    outline-offset: 5px;
-    border-radius: 5px;
-}
-
-#moonQuestionReveal {
-    animation: anchorReveal 1s ease both;
-}
-
-#moonQuestionReveal[hidden] {
-    display: none;
 }
